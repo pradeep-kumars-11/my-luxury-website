@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+    <title>My Website | Premium Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">My <span>Website.</span></div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section id="home">
+        <div class="hero-content">
+            <p class="welcome">WELCOME TO MY WORLD</p>
+
+            <h1>Welcome to <span>My Website</span></h1>
+
+            <p class="hero-text">
+                Welcome to my first professional website.
+            </p>
+
+            <img src="images/photo.jpg" alt="My photo">
+             
+
+            <button onclick="showMessage()">Click Me</button>
+        </div>
+    </section>
+
+    <section id="about">
+        <p class="section-tag">GET TO KNOW ME</p>
+        <h2>About <span>Me</span></h2>
+
+        <div class="about-box">
+            <p>
+                Hello! I am a Web Developer.
+                I create beautiful and responsive websites
+                using HTML, CSS and JavaScript.
+            </p>
+
+            <p>
+                Welcome to my personal website.
+            </p>
+        </div>
+    </section>
+
+    <section id="services">
+        <p class="section-tag">WHAT I DO</p>
+        <h2>My <span>Services</span></h2>
+
+        <div class="service-container">
+
+            <div class="service-card">
+                <div class="service-icon">✦</div>
+                <h3>Web Design</h3>
+                <p>I create beautiful websites.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">⌘</div>
+                <h3>HTML & CSS</h3>
+                <p>I design websites using HTML and CSS.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">⚡</div>
+                <h3>JavaScript</h3>
+                <p>I create interactive websites.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact">
+        <p class="section-tag">LET'S CONNECT</p>
+        <h2>Contact <span>Me</span></h2>
+
+        <form class="contact-form">
+
+            <input type="text"
+                   placeholder="Enter Your Name"
+                   aria-label="Your Name"
+                   required>
+
+            <input type="email"
+                   placeholder="Enter Your Email"
+                   aria-label="Your Email"
+                   required>
+
+            <textarea placeholder="Write Your Message"
+                      aria-label="Your Message"
+                      required></textarea>
+
+            <button type="submit">Send Message →</button>
+
+        </form>
+    </section>
+
+    <footer>
+        <h3>My <span>Website.</span></h3>
+
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+        <p>© 2026 My Website. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

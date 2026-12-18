@@ -87,6 +87,53 @@
         sections.forEach(function (s) { sectionObserver.observe(s); });
     }
 
+    /* ---------- Extra animations ---------- */
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    var bar = document.createElement("div");
+    bar.className = "scroll-progress";
+    bar.setAttribute("aria-hidden", "true");
+    document.body.appendChild(bar);
+    function updateBar() {
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.transform = "scaleX(" + (max > 0 ? window.scrollY / max : 0) + ")";
+    }
+    updateBar();
+    window.addEventListener("scroll", updateBar, { passive: true });
+
+    var sparks = document.querySelector(".sparks");
+    if (sparks && !reduce) {
+        for (var k = 0; k < 26; k++) {
+            var sp = document.createElement("i");
+            sp.style.left = (Math.random() * 100) + "%";
+            sp.style.setProperty("--dx", (Math.random() * 120 - 60) + "px");
+            sp.style.animationDuration = (7 + Math.random() * 9) + "s";
+            sp.style.animationDelay = (-Math.random() * 14) + "s";
+            var sz = (1.5 + Math.random() * 2.5) + "px";
+            sp.style.width = sz; sp.style.height = sz;
+            sparks.appendChild(sp);
+        }
+    }
+
+    var hero = document.querySelector(".hero");
+    var glow = document.querySelector(".cursor-glow");
+    var portrait = document.querySelector(".hero-portrait");
+    var finePointer = window.matchMedia("(pointer: fine)").matches;
+    if (hero && finePointer && !reduce) {
+        hero.addEventListener("mousemove", function (e) {
+            var r = hero.getBoundingClientRect();
+            var x = e.clientX - r.left, y = e.clientY - r.top;
+            if (glow) glow.style.transform = "translate(" + x + "px," + y + "px)";
+            if (portrait) {
+                var rx = (y / r.height - 0.5) * -8, ry = (x / r.width - 0.5) * 10;
+                portrait.style.transform = "perspective(900px) rotateX(" + rx + "deg) rotateY(" + ry + "deg)";
+            }
+        });
+        hero.addEventListener("mouseleave", function () {
+            if (portrait) portrait.style.transform = "";
+        });
+    }
+
     /* ---------- Contact form (Netlify Forms, AJAX) ---------- */
     var form = document.querySelector(".contact-form");
     if (!form) return;

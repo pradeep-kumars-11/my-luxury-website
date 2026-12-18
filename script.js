@@ -1,4 +1,3 @@
-
 function showMessage() {
-    alert("Thank you for visiting my website!");
+    alert("Welcome to Pradeep Web Studio! Thank you for visiting my website.");
 }
